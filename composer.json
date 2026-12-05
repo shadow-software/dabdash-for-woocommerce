@@ -1,18 +1,27 @@
 {
     "name": "shadow-software/dabdash-for-woocommerce",
-    "description": "Keeps WordPress customers in step with DabDash \u2014 verification, loyalty, and marketing consent \u2014 with DabDash as the source of truth. By Shadow Software.",
+    "description": "Keeps WordPress customers in step with DabDash \u2014 verification, loyalty, and marketing consent \u2014 with DabDash as the source of truth.",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",
     "homepage": "https://dabdash.com/integrations/woocommerce",
     "authors": [
         {
-            "name": "Shadow Software LLC",
-            "homepage": "https://shadowsoftware.com/"
+            "name": "DabDash",
+            "homepage": "https://dabdash.com/"
+        }
+    ],
+    "repositories": [
+        {
+            "type": "path",
+            "url": "packages/sdk",
+            "options": {
+                "symlink": false
+            }
         }
     ],
     "require": {
         "php": ">=8.3",
-        "shadow-software/dabdash-php-sdk": "^6.0"
+        "dabdash/sdk": "*"
     },
     "require-dev": {
         "squizlabs/php_codesniffer": "^3.13",
@@ -46,12 +55,5 @@
             "@stan",
             "@test"
         ]
-    },
-    "scripts-descriptions": {
-        "lint": "WordPress Coding Standards + PHPCompatibility (PHP 8.1+).",
-        "lint:fix": "Auto-fix the lint violations phpcbf can fix.",
-        "stan": "PHPStan with WordPress + WooCommerce stubs.",
-        "test": "PHPUnit unit tests (WP-mocked via Brain Monkey).",
-        "ci": "The full plugin gate: lint, stan, test."
     }
 }

@@ -13,7 +13,7 @@ Slug: **`dabdash-for-woocommerce`**
 - [x] External services section (DabDash tenant API + field list)
 - [x] Privacy model (never-fields, consent ratchet, uninstall meta cleanup)
 - [x] `.wordpress-org/` icons + banners + screenshot-1
-- [x] Runtime SDK via Packagist (`shadow-software/dabdash-php-sdk` ^0.2)
+- [x] Runtime SDK via DabDash Composer registry (`dabdash/sdk` ^0.2)
 - [x] `vendor/` + `composer.json` shipped in release ZIPs
 - [x] No custom plugin updater
 - [x] Strict Plugin Check CI job

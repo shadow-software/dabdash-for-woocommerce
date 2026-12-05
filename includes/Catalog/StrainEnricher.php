@@ -11,10 +11,10 @@
 namespace DabDashSync\Catalog;
 
 use DabDashSync\Api\SdkFactory;
-use ShadowSoftware\DabDash\Api\CatalogApi;
-use ShadowSoftware\DabDash\ApiException;
-use ShadowSoftware\DabDash\Model\StrainLookupRequest;
-use ShadowSoftware\DabDash\Model\StrainLookupResponseStrainsInner;
+use DabDash\Sdk\Api\CatalogApi;
+use DabDash\Sdk\ApiException;
+use DabDash\Sdk\Model\StrainLookupRequest;
+use DabDash\Sdk\Model\StrainLookupResponseStrainsInner;
 
 defined( 'ABSPATH' ) || exit;
 

@@ -160,7 +160,7 @@ final class SettingsPage {
 			<p>
 				<?php
 				echo SdkFactory::is_configured()
-					? esc_html__( 'API base and token are set. Pull/push jobs will use shadow-software/dabdash-php-sdk.', 'dabdash-for-woocommerce' )
+					? esc_html__( 'API base and token are set. Pull/push jobs will use dabdash/sdk.', 'dabdash-for-woocommerce' )
 					: esc_html__( 'Not configured yet.', 'dabdash-for-woocommerce' );
 				?>
 			</p>

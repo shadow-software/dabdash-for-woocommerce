@@ -13,7 +13,7 @@ declare(strict_types=1);
 use DabDashSync\Api\SdkFactory;
 use DabDashSync\Settings;
 use DabDashSync\Sync\Puller;
-use ShadowSoftware\DabDash\Model\CustomerListRequest;
+use DabDash\Sdk\Model\CustomerListRequest;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	fwrite( STDERR, "Must run inside WordPress (wp eval-file).\n" );

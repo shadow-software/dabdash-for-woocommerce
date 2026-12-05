@@ -3,7 +3,7 @@
 ## Done (1.0.0)
 
 - Bootstrap + Lifecycle + Settings (token not autoloaded; API host allowlist)
-- `Api\SdkFactory` on Packagist `shadow-software/dabdash-php-sdk` ^0.2
+- `Api\SdkFactory` on DabDash Composer registry `dabdash/sdk` ^0.2
 - Sync loop: FieldMap / Resolver / LinkMap / Applier / Puller / Pusher / Queue
 - WooCommerce hooks stamp `_dabdash_local_modified` for upward contact/consent
 - Uninstall removes options + `_dabdash_*` usermeta

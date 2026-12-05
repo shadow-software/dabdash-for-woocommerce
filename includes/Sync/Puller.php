@@ -8,11 +8,11 @@
 namespace DabDashSync\Sync;
 
 use DabDashSync\Api\SdkFactory;
-use ShadowSoftware\DabDash\Api\CustomersApi;
-use ShadowSoftware\DabDash\ApiException;
-use ShadowSoftware\DabDash\Model\CustomerListRequest;
-use ShadowSoftware\DabDash\Model\CustomerListResponseCustomersInner;
-use ShadowSoftware\DabDash\ObjectSerializer;
+use DabDash\Sdk\Api\CustomersApi;
+use DabDash\Sdk\ApiException;
+use DabDash\Sdk\Model\CustomerListRequest;
+use DabDash\Sdk\Model\CustomerListResponseCustomersInner;
+use DabDash\Sdk\ObjectSerializer;
 
 defined( 'ABSPATH' ) || exit;
 

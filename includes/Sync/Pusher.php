@@ -8,9 +8,9 @@
 namespace DabDashSync\Sync;
 
 use DabDashSync\Api\SdkFactory;
-use ShadowSoftware\DabDash\Api\CustomersApi;
-use ShadowSoftware\DabDash\ApiException;
-use ShadowSoftware\DabDash\Model\CustomerUpdateRequest;
+use DabDash\Sdk\Api\CustomersApi;
+use DabDash\Sdk\ApiException;
+use DabDash\Sdk\Model\CustomerUpdateRequest;
 
 defined( 'ABSPATH' ) || exit;
 

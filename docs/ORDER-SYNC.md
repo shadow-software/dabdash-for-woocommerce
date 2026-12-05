@@ -34,7 +34,7 @@ Same row shape as `WordpressOrderImportService` / `wordpress_commerce_import`:
 
 - Tenant MCP/REST tool: `order_upsert` (`OrderUpsertTool`)
 - Shared service: `App\Services\Wordpress\WordpressOrderImportService`
-- Regenerating `openapi/tenant.json` + `shadow-software/dabdash-php-sdk` adds
+- Regenerating `openapi/tenant.json` + `dabdash/sdk` adds
   `OrdersApi::orderUpsert`; plugin may then switch off raw HTTP.
 
 ## PHP / release (WDK)

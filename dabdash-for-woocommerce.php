@@ -28,7 +28,7 @@ define( 'DABDASH_WOO_PATH', plugin_dir_path( __FILE__ ) );
 define( 'DABDASH_WOO_URL', plugin_dir_url( __FILE__ ) );
 
 /*
- * Runtime Composer dependencies (shadow-software/dabdash-php-sdk) ship in vendor/.
+ * Runtime Composer dependencies (dabdash/sdk) ship in vendor/.
  */
 $dabdash_woo_autoload = DABDASH_WOO_PATH . 'vendor/autoload.php';
 if ( is_readable( $dabdash_woo_autoload ) ) {

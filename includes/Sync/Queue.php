@@ -9,7 +9,7 @@ namespace DabDashSync\Sync;
 
 use DabDashSync\Api\SdkFactory;
 use DabDashSync\Settings;
-use ShadowSoftware\DabDash\ApiException;
+use DabDash\Sdk\ApiException;
 
 defined( 'ABSPATH' ) || exit;
 

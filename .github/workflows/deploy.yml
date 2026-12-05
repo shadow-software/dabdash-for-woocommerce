@@ -16,7 +16,7 @@ on:
         required: false
         type: string
       version:
-        description: 'dabdash-php-sdk version to pick up (bump job only), e.g. 0.3.1'
+        description: 'dabdash/sdk version to pick up (bump job only), e.g. 6.8.3'
         required: false
         type: string
       run_live_smoke:
@@ -63,8 +63,8 @@ jobs:
         run: |
           set -euo pipefail
           package="${{ github.event.client_payload.package }}"
-          if [ -n "$package" ] && [ "$package" != "shadow-software/dabdash-php-sdk" ]; then
-            echo "::notice::sdk-updated dispatch was for ${package}, not dabdash-php-sdk — nothing for this repo to do."
+          if [ -n "$package" ] && [ "$package" != "dabdash/sdk" ] && [ "$package" != "shadow-software/dabdash-php-sdk" ]; then
+            echo "::notice::sdk-updated dispatch was for ${package}, not dabdash/sdk — nothing for this repo to do."
             echo "skip=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -78,58 +78,43 @@ jobs:
           fi
           echo "version=${RAW_VERSION}" >> "$GITHUB_OUTPUT"
 
-      - name: Record the currently locked dabdash-php-sdk version
+      - name: Record the currently locked dabdash/sdk version
         id: before
         if: steps.sdk.outputs.skip != 'true'
         run: |
           set -euo pipefail
-          before="$(jq -r '.packages[] | select(.name=="shadow-software/dabdash-php-sdk") | .version' composer.lock)"
-          echo "version=${before}" >> "$GITHUB_OUTPUT"
+          before="$(jq -r '.packages[] | select(.name=="dabdash/sdk") | .version' composer.lock 2>/dev/null || true)"
+          echo "version=${before:-none}" >> "$GITHUB_OUTPUT"
 
-      - name: Update the dabdash-php-sdk Composer dependency
+      - name: Refresh packages/sdk from dabdash.com and composer update
         if: steps.sdk.outputs.skip != 'true'
         env:
-          GH_TOKEN: ${{ secrets.SDK_RELEASE_TOKEN }}
           SDK_VERSION: ${{ steps.sdk.outputs.version }}
         run: |
           set -euo pipefail
-          if [ -n "$GH_TOKEN" ]; then
-            composer config --global github-oauth.github.com "$GH_TOKEN"
-          fi
-          IFS='.' read -r major minor _patch <<< "$SDK_VERSION"
-          if [ "$major" = "0" ]; then
-            constraint="^${major}.${minor}"
-          else
-            constraint="^${major}.0"
-          fi
-          composer require "shadow-software/dabdash-php-sdk:${constraint}" --no-update --no-interaction
-          locked_version=""
-          for attempt in 1 2 3 4 5; do
-            composer update shadow-software/dabdash-php-sdk --no-interaction --no-progress --with-all-dependencies
-            locked_version="$(jq -r '.packages[] | select(.name=="shadow-software/dabdash-php-sdk") | .version' composer.lock)"
-            if [ "$locked_version" = "$SDK_VERSION" ]; then
-              break
-            fi
-            echo "Attempt ${attempt}: composer resolved ${locked_version:-<none>}, waiting for Packagist to index ${SDK_VERSION}..."
-            sleep 15
-          done
-          if [ "$locked_version" != "$SDK_VERSION" ]; then
-            echo "::warning::Composer never resolved exactly ${SDK_VERSION} (got '${locked_version:-<none>}') after 5 attempts."
-          fi
+          zip_url="https://dabdash.com/download/sdk/php/v${SDK_VERSION}.zip"
+          tmp="$(mktemp -d)"
+          curl -fsSL "$zip_url" -o "$tmp/sdk.zip"
+          rm -rf packages/sdk
+          mkdir -p packages/sdk
+          unzip -q "$tmp/sdk.zip" -d packages/sdk
+          composer update dabdash/sdk --no-interaction --no-progress --with-all-dependencies
+          locked_version="$(jq -r '.packages[] | select(.name=="dabdash/sdk") | .version' composer.lock)"
+          echo "Locked dabdash/sdk@${locked_version}"
 
       - name: Stop here if the locked SDK version didn't actually change
         id: diff
         if: steps.sdk.outputs.skip != 'true'
         run: |
           set -euo pipefail
-          after="$(jq -r '.packages[] | select(.name=="shadow-software/dabdash-php-sdk") | .version' composer.lock)"
+          after="$(jq -r '.packages[] | select(.name=="dabdash/sdk") | .version' composer.lock)"
           if [ "${{ steps.before.outputs.version }}" = "$after" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "dabdash-php-sdk is already locked at ${after} — nothing to release."
-            git checkout -- composer.json composer.lock
+            echo "dabdash/sdk is already locked at ${after} — nothing to release."
+            git checkout -- composer.json composer.lock packages/sdk || true
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo "dabdash-php-sdk ${{ steps.before.outputs.version }} -> ${after}"
+            echo "dabdash/sdk ${{ steps.before.outputs.version }} -> ${after}"
           fi
 
       - name: Bump plugin version everywhere and update the changelog
@@ -148,9 +133,9 @@ jobs:
         run: |
           set -euo pipefail
           git config user.name "sdk-bump-bot"
-          git config user.email "noreply@shadowsoftware.com"
-          git add composer.json composer.lock dabdash-for-woocommerce.php readme.txt
-          git commit -m "release: ${{ steps.bump.outputs.version }} — bump shadow-software/dabdash-php-sdk to ${{ steps.sdk.outputs.version }}"
+          git config user.email "noreply@dabdash.com"
+          git add composer.json composer.lock packages/sdk dabdash-for-woocommerce.php readme.txt
+          git commit -m "release: ${{ steps.bump.outputs.version }} — bump dabdash/sdk to ${{ steps.sdk.outputs.version }}"
           git tag "${{ steps.bump.outputs.version }}"
           git push origin HEAD "${{ steps.bump.outputs.version }}"
 

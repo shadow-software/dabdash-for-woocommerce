@@ -8,15 +8,15 @@
 namespace DabDashSync\Api;
 
 use DabDashSync\Settings;
-use ShadowSoftware\DabDash\Api\CatalogApi;
-use ShadowSoftware\DabDash\Api\CustomersApi;
-use ShadowSoftware\DabDash\Configuration;
+use DabDash\Sdk\Api\CatalogApi;
+use DabDash\Sdk\Api\CustomersApi;
+use DabDash\Sdk\Configuration;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
  * Factory for OpenAPI-generated tenant API clients (Packagist:
- * shadow-software/dabdash-php-sdk).
+ * dabdash/sdk).
  */
 final class SdkFactory {
 

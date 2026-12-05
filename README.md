@@ -16,7 +16,7 @@
   <img alt="WordPress" src="https://img.shields.io/badge/WordPress-6.4%2B-21759b?style=flat-square">
   <img alt="PHP" src="https://img.shields.io/badge/PHP-8.1%2B-777bb4?style=flat-square">
   <a href="LICENSE"><img alt="Licence" src="https://img.shields.io/badge/licence-GPL--2.0--or--later-8fd468?style=flat-square"></a>
-  <a href="https://packagist.org/packages/shadow-software/dabdash-php-sdk"><img alt="SDK" src="https://img.shields.io/packagist/v/shadow-software/dabdash-php-sdk?label=dabdash-php-sdk&style=flat-square"></a>
+  <a href="https://dabdash.com/docs/api"><img alt="SDK" src="https://img.shields.io/packagist/v/dabdash/sdk?label=dabdash-php-sdk&style=flat-square"></a>
   <a href="https://shadowsoftware.com/"><img alt="Shadow Software" src="https://img.shields.io/badge/by-Shadow%20Software-8a8a8a?style=flat-square"></a>
 </p>
 
@@ -27,7 +27,7 @@
   &nbsp;·&nbsp;
   <a href="https://github.com/shadow-software/dabdash-sdk">TypeScript SDK</a>
   &nbsp;·&nbsp;
-  <a href="https://packagist.org/packages/shadow-software/dabdash-php-sdk">PHP SDK</a>
+  <a href="https://dabdash.com/docs/api">PHP SDK</a>
 </p>
 
 <p align="center">
@@ -69,8 +69,8 @@ always wins.
   library and write readable long descriptions + excerpts (SEO/AEO) — dry-run
   or apply; not a recurring job. See [`docs/STRAIN-ENRICH.md`](docs/STRAIN-ENRICH.md).
 - 📦 **Official PHP SDK.** Runtime talks through
-  [`shadow-software/dabdash-php-sdk`](https://packagist.org/packages/shadow-software/dabdash-php-sdk)
-  on Packagist (shipped in `vendor/`).
+  [`dabdash/sdk`](https://dabdash.com/docs/api)
+  on DabDash Composer registry (shipped in `vendor/`).
 
 ## Requirements
 
@@ -104,7 +104,7 @@ an older 8.3-capable build (e.g. 1.1.0).
 ## Architecture
 
 ```
-Api/SdkFactory        → shadow-software/dabdash-php-sdk (CustomersApi, CatalogApi, …)
+Api/SdkFactory        → dabdash/sdk (CustomersApi, CatalogApi, …)
 Sync/FieldMap         → canonical | contact | consent | never
 Sync/Resolver         → conflict rules (consent = most-restrictive)
 Sync/LinkMap          → WP user ↔ DabDash customer id
@@ -159,8 +159,8 @@ composer ci       # all three
 ```
 
 Runtime API client:
-[`shadow-software/dabdash-php-sdk`](https://packagist.org/packages/shadow-software/dabdash-php-sdk)
-(`^6.0`, Packagist).
+[`dabdash/sdk`](https://dabdash.com/docs/api)
+(`^6.0`, DabDash Composer registry).
 
 WordPress.org submission status: [docs/SUBMISSION.md](docs/SUBMISSION.md).
 
@@ -205,7 +205,7 @@ owners; this plugin is an independent, unofficial integration.
 | [dabdash.com](https://dabdash.com) | Platform & tenant storefronts |
 | [API reference](https://dabdash.com/docs/api) | Tenant API docs & OpenAPI spec |
 | [`@shadow-software/dabdash-sdk`](https://github.com/shadow-software/dabdash-sdk) | TypeScript SDK |
-| [`shadow-software/dabdash-php-sdk`](https://packagist.org/packages/shadow-software/dabdash-php-sdk) | PHP SDK (Packagist) |
+| [`dabdash/sdk`](https://dabdash.com/docs/api) | PHP SDK (DabDash Composer registry) |
 
 <p align="center">
   <sub><a href="https://shadowsoftware.com/">shadowsoftware.com</a> · GPL-2.0-or-later · © 2026 Shadow Software LLC</sub>
