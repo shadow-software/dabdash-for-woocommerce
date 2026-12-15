@@ -3,7 +3,7 @@ Contributors: shadowsoftware
 Donate link: https://shadowsoftware.com/
 Tags: dabdash, woocommerce, customer-sync, loyalty, consent
 Requires at least: 7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.3
 Stable tag: 1.2.3
 WC requires at least: 8.2
