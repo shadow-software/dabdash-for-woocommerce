@@ -3,6 +3,7 @@
 	<description>WordPress-Extra + Docs, PHP 8.1+.</description>
 	<file>.</file>
 	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/packages/*</exclude-pattern>
 	<exclude-pattern>*/tests/*</exclude-pattern>
 	<arg value="ps"/>
 	<arg name="colors"/>

@@ -27,6 +27,8 @@ final class OrderPusher {
 	private $http;
 
 	/**
+	 * Construct the pusher.
+	 *
 	 * @param Client|null $http Injected for tests.
 	 */
 	public function __construct( $http = null ) {
@@ -47,6 +49,8 @@ final class OrderPusher {
 	}
 
 	/**
+	 * Upsert mapped rows via order_upsert.
+	 *
 	 * @param list<array<string, mixed>> $rows    Mapped rows.
 	 * @param bool                       $dry_run Preview when true.
 	 * @return array<string, mixed>
@@ -84,6 +88,7 @@ final class OrderPusher {
 				)
 			);
 		} catch ( GuzzleException $e ) {
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Callers log this message (error_log), they never echo it.
 			throw new \RuntimeException( 'order_upsert HTTP failed: ' . $e->getMessage(), 0, $e );
 		}
 
@@ -93,6 +98,7 @@ final class OrderPusher {
 		}
 		if ( isset( $decoded['error'] ) ) {
 			$message = is_string( $decoded['message'] ?? null ) ? $decoded['message'] : (string) $decoded['error'];
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Callers log this message (error_log), they never echo it.
 			throw new \RuntimeException( 'order_upsert error: ' . $message );
 		}
 

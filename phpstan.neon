@@ -9,4 +9,6 @@ parameters:
         - includes
     bootstrapFiles:
         - tests/php/phpstan-bootstrap.php
+    scanFiles:
+        - vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
     treatPhpDocTypesAsCertain: false

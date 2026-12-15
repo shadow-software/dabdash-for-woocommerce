@@ -30,6 +30,11 @@
 /phpstan.neon
 /phpunit.xml.dist
 
+# Vendored SDK source (path repo) — the runtime copy ships via vendor/
+# (composer install with symlink:false). Shipping packages/ leaks OpenAPI
+# generator artifacts (git_push.sh) that wp.org rejects.
+/packages
+
 # Tests + caches + build artifacts
 /tests
 /.phpunit.cache
